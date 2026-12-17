@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Turbo Kickoff: arcade car soccer in your browser." />
+    <meta name="theme-color" content="#5bb8ff" />
+    <title>Turbo Kickoff</title>
+  </head>
+  <body>
+    <canvas id="game" aria-label="Game view"></canvas>
+
+    <div id="hud" hidden>
+      <div class="scoreboard" role="status" aria-label="Score">
+        <div class="score blue"><span class="tag">YOU</span><span id="score-blue">0</span></div>
+        <div id="clock" class="clock">3:00</div>
+        <div class="score orange"><span id="score-orange">0</span><span class="tag">BOT</span></div>
+      </div>
+      <div id="countdown" class="countdown" aria-live="assertive"></div>
+      <div id="message" class="message" aria-live="assertive"></div>
+      <div class="boost-meter" aria-label="Boost">
+        <div id="boost-ring" class="boost-ring"><span id="boost-value">33</span></div>
+        <span class="boost-label">BOOST</span>
+      </div>
+      <div id="cam-hint" class="cam-hint">Ball cam: ON · press C</div>
+
+      <div id="touch" class="touch-ui">
+        <div class="stick-zone" aria-hidden="true">
+          <div class="stick-base"><div class="stick-knob"></div></div>
+          <span class="stick-hint">Drag here to drive</span>
+        </div>
+        <div class="touch-top">
+          <button class="touch-btn small" type="button" data-touch="pause" aria-label="Pause">II</button>
+          <button class="touch-btn small" type="button" data-touch="camera" aria-pressed="true">Ball cam</button>
+        </div>
+        <button class="touch-btn jump" type="button" data-touch="jump">JUMP</button>
+        <button class="touch-btn boost" type="button" data-touch="boost">BOOST</button>
+      </div>
+    </div>
+
+    <section id="menu" class="overlay" aria-labelledby="title">
+      <div class="panel">
+        <h1 id="title" class="logo">TURBO<span>KICKOFF</span></h1>
+        <p class="tagline">Drive. Boost. Jump. Score.</p>
+
+        <fieldset class="difficulty">
+          <legend>Opponent</legend>
+          <label><input type="radio" name="level" value="rookie" /> Rookie</label>
+          <label><input type="radio" name="level" value="pro" checked /> Pro</label>
+          <label><input type="radio" name="level" value="allstar" /> All-Star</label>
+        </fieldset>
+
+        <button id="play" class="btn primary" type="button">Play</button>
+
+        <dl class="controls touch-only">
+          <dt>Left side</dt><dd>Drag to drive and steer (push up to go)</dd>
+          <dt>JUMP</dt><dd>Tap again in the air to double jump</dd>
+          <dt>JUMP + drag</dt><dd>In the air: flip (dodge) that way</dd>
+          <dt>BOOST</dt><dd>Hold to go faster, or to fly</dd>
+        </dl>
+
+        <dl class="controls keys-only">
+          <dt>W A S D / arrows</dt><dd>Drive and steer</dd>
+          <dt>Shift or left click</dt><dd>Boost</dd>
+          <dt>Space</dt><dd>Jump, press again in the air to double jump</dd>
+          <dt>Space + direction</dt><dd>In the air: flip (dodge) that way</dd>
+          <dt>W / S in the air</dt><dd>Tilt the nose (boost to fly)</dd>
+          <dt>C</dt><dd>Ball cam on/off</dd>
+          <dt>M · Esc</dt><dd>Mute · Pause</dd>
+        </dl>
+        <p class="pad-note keys-only">Gamepad works too: RT/LT drive, A jump, B boost, Y camera.</p>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay" hidden aria-labelledby="pause-title">
+      <div class="panel small">
+        <h2 id="pause-title">Paused</h2>
+        <button id="resume" class="btn primary" type="button">Resume</button>
+        <button id="quit" class="btn" type="button">Quit to menu</button>
+      </div>
+    </section>
+
+    <section id="end" class="overlay" hidden aria-labelledby="end-title">
+      <div class="panel small">
+        <h2 id="end-title">You win!</h2>
+        <p id="end-score" class="end-score">0 – 0</p>
+        <button id="again" class="btn primary" type="button">Play again</button>
+        <button id="menu-btn" class="btn" type="button">Menu</button>
+      </div>
+    </section>
+
+    <div class="rotate-hint" role="alert">
+      <div class="phone-icon" aria-hidden="true"></div>
+      <p>Turn your phone sideways to play</p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

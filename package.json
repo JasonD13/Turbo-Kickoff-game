@@ -1,0 +1,20 @@
+{
+  "name": "turbo-kickoff",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arcade car soccer in the browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "phone": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node test/sim-smoke.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}
